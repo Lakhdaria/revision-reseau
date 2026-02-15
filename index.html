@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Révision - Découverte des Réseaux Informatiques</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #eee;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+        
+        /* Table des matières */
+        .toc {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .toc h2 {
+            color: #00d2ff;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .toc-section {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .toc-section h3 {
+            color: #ffd700;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+        
+        .toc-section ul {
+            list-style: none;
+        }
+        
+        .toc-section li {
+            margin: 5px 0;
+        }
+        
+        .toc-section a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+        
+        .toc-section a:hover {
+            color: #00d2ff;
+        }
+        
+        /* Sections */
+        section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #00d2ff;
+        }
+        
+        section.osi { border-left-color: #ff6b6b; }
+        section.ethernet { border-left-color: #4ecdc4; }
+        section.ip { border-left-color: #45b7d1; }
+        section.arp { border-left-color: #96ceb4; }
+        section.dhcp { border-left-color: #ffeaa7; }
+        section.vlsm { border-left-color: #dfe6e9; }
+        
+        h2 {
+            color: #00d2ff;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #ffd700;
+            margin: 20px 0 12px;
+            font-size: 1.1rem;
+        }
+        
+        h4 {
+            color: #4ecdc4;
+            margin: 15px 0 8px;
+            font-size: 1rem;
+        }
+        
+        p { margin: 10px 0; }
+        
+        /* Grilles */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        /* Cards */
+        .card {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .card h4 {
+            margin-top: 0;
+            color: #00d2ff;
+        }
+        
+        .card-blue { border-left: 3px solid #3498db; }
+        .card-green { border-left: 3px solid #27ae60; }
+        .card-red { border-left: 3px solid #e74c3c; }
+        .card-yellow { border-left: 3px solid #f39c12; }
+        .card-purple { border-left: 3px solid #9b59b6; }
+        .card-cyan { border-left: 3px solid #00d2ff; }
+        
+        /* Tableaux */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        table thead, table tbody, table tr {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+        
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        th {
+            background: rgba(0,210,255,0.2);
+            color: #00d2ff;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: rgba(255,255,255,0.03);
+        }
+        
+        /* Boxes spéciales */
+        .definition {
+            background: rgba(52, 152, 219, 0.15);
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .important {
+            background: rgba(231, 76, 60, 0.15);
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .tip {
+            background: rgba(46, 204, 113, 0.15);
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .exam-box {
+            background: rgba(155, 89, 182, 0.15);
+            border-left: 4px solid #9b59b6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning {
+            background: rgba(241, 196, 15, 0.15);
+            border-left: 4px solid #f1c40f;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        /* Schémas ASCII */
+        .schema {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            white-space: pre;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            line-height: 1.4;
+            font-size: 0.85rem;
+            max-width: 100%;
+        }
+        
+        /* Code */
+        code {
+            background: rgba(0,0,0,0.4);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            color: #00d2ff;
+        }
+        
+        /* Listes */
+        ul, ol {
+            margin: 10px 0 10px 25px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        /* Couches OSI colorées */
+        .layer-7 { background: rgba(155, 89, 182, 0.3); }
+        .layer-6 { background: rgba(52, 152, 219, 0.3); }
+        .layer-5 { background: rgba(26, 188, 156, 0.3); }
+        .layer-4 { background: rgba(46, 204, 113, 0.3); }
+        .layer-3 { background: rgba(241, 196, 15, 0.3); }
+        .layer-2 { background: rgba(230, 126, 34, 0.3); }
+        .layer-1 { background: rgba(231, 76, 60, 0.3); }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        /* Print */
+        @media print {
+            body { background: white; color: black; }
+            section { border: 1px solid #ccc; page-break-inside: avoid; }
+            .schema { background: #f5f5f5; }
+            code { background: #eee; color: #333; }
+        }
+        
+        /* Tablet */
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            h1 { font-size: 1.5rem; line-height: 1.3; }
+            .subtitle { font-size: 0.95rem; }
+            
+            .toc { padding: 15px; }
+            .toc-grid { grid-template-columns: 1fr; gap: 10px; }
+            .toc-section { padding: 12px; }
+            .toc-section h3 { font-size: 0.95rem; }
+            
+            section { padding: 15px; margin-bottom: 15px; }
+            h2 { font-size: 1.25rem; flex-wrap: wrap; }
+            h3 { font-size: 1.05rem; }
+            h4 { font-size: 0.95rem; }
+            
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; gap: 10px; }
+            
+            .card { padding: 12px; }
+            
+            table { font-size: 0.8rem; }
+            th, td { padding: 8px 6px; }
+            
+            .schema { 
+                font-size: 0.7rem; 
+                padding: 12px; 
+            }
+            
+            .definition, .important, .tip, .warning, .exam-box {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+            
+            ul, ol { margin-left: 18px; }
+            li { font-size: 0.9rem; }
+            
+            code { font-size: 0.75rem; padding: 2px 5px; }
+        }
+        
+        /* Small mobile */
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            h1 { font-size: 1.3rem; }
+            .subtitle { font-size: 0.85rem; }
+            
+            section { padding: 12px; border-radius: 8px; }
+            h2 { font-size: 1.1rem; }
+            h3 { font-size: 1rem; margin: 15px 0 10px; }
+            
+            .toc { padding: 12px; border-radius: 8px; }
+            .toc h2 { font-size: 1.1rem; }
+            .toc-section { padding: 10px; }
+            
+            table { font-size: 0.75rem; }
+            th, td { padding: 6px 4px; }
+            
+            .schema { font-size: 0.6rem; padding: 10px; }
+            
+            .card { padding: 10px; }
+            .card h4 { font-size: 0.9rem; }
+            
+            p, li { font-size: 0.85rem; }
+        }
+        
+        /* Touch-friendly */
+        @media (hover: none) and (pointer: coarse) {
+            .toc a {
+                display: block;
+                padding: 8px 0;
+                font-size: 0.9rem;
+            }
+            .toc li { margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Découverte des Réseaux Informatiques</h1>
+        <p class="subtitle">Semestre 5 - ENSISA | Fiche de révision complète</p>
+        
+        <!-- TABLE DES MATIÈRES -->
+        <nav class="toc">
+            <h2>📑 Sommaire</h2>
+            <div class="toc-grid">
+                <div class="toc-section">
+                    <h3>🔴 Modèle OSI</h3>
+                    <ul>
+                        <li><a href="#intro">1. Introduction Réseaux</a></li>
+                        <li><a href="#osi">2. Modèle OSI & TCP/IP</a></li>
+                        <li><a href="#encapsulation">3. Encapsulation</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🟢 Couche Physique</h3>
+                    <ul>
+                        <li><a href="#supports">4. Supports physiques</a></li>
+                        <li><a href="#connectique">5. Connectique</a></li>
+                        <li><a href="#topologie">6. Topologies</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🔵 Couche Liaison</h3>
+                    <ul>
+                        <li><a href="#ethernet">7. Ethernet & MAC</a></li>
+                        <li><a href="#csma">8. CSMA/CD</a></li>
+                        <li><a href="#domaines">9. Domaines collision/broadcast</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🟡 Couche Réseau</h3>
+                    <ul>
+                        <li><a href="#ip">10. Adresses IP</a></li>
+                        <li><a href="#classes">11. Classes d'adresses</a></li>
+                        <li><a href="#vlsm">12. VLSM & Sous-réseaux</a></li>
+                        <li><a href="#arp">13. Protocole ARP</a></li>
+                        <li><a href="#dhcp">14. Protocole DHCP</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ==================== INTRODUCTION ==================== -->
+        <section id="intro">
+            <h2>🌐 1. Introduction aux Réseaux</h2>
+            
+            <div class="definition">
+                <strong>📌 Réseau informatique :</strong> Permet d'échanger de l'information entre équipements. Les informations transitent sous forme de <strong>trames</strong> (suites d'octets).
+            </div>
+            
+            <h3>Modèle Client-Serveur</h3>
+            <div class="grid-2">
+                <div class="card card-blue">
+                    <h4>🖥️ Serveur</h4>
+                    <p>Logiciel qui <strong>met à disposition</strong> de l'information (pages web, mails, fichiers...)</p>
+                </div>
+                <div class="card card-green">
+                    <h4>💻 Client</h4>
+                    <p>Logiciel qui <strong>consomme</strong> l'information mise à disposition par le serveur</p>
+                </div>
+            </div>
+            
+            <h3>URL - Uniform Resource Locator</h3>
+            <div class="schema">
+URL : https://www.ietf.org
+
+┌──────────────┬────────────────────┐
+│   Protocole  │   Nom du serveur   │
+├──────────────┼────────────────────┤
+│    https     │   www.ietf.org     │
+│   (port 443) │  → Adresse IP      │
+└──────────────┴────────────────────┘
+
+Résolution : www.ietf.org → 104.20.0.85 (via DNS)</div>
+            
+            <h3>Protocoles et ports courants</h3>
+            <table>
+                <tr>
+                    <th>Protocole</th>
+                    <th>Port</th>
+                    <th>Usage</th>
+                </tr>
+                <tr>
+                    <td><code>HTTP</code></td>
+                    <td>80</td>
+                    <td>Web (non sécurisé)</td>
+                </tr>
+                <tr>
+                    <td><code>HTTPS</code></td>
+                    <td>443</td>
+                    <td>Web sécurisé (crypté)</td>
+                </tr>
+                <tr>
+                    <td><code>FTP</code></td>
+                    <td>20/21</td>
+                    <td>Transfert de fichiers</td>
+                </tr>
+                <tr>
+                    <td><code>SSH</code></td>
+                    <td>22</td>
+                    <td>Connexion sécurisée</td>
+                </tr>
+                <tr>
+                    <td><code>SMTP</code></td>
+                    <td>25</td>
+                    <td>Envoi de mails</td>
+                </tr>
+                <tr>
+                    <td><code>DNS</code></td>
+                    <td>53</td>
+                    <td>Résolution de noms</td>
+                </tr>
+                <tr>
+                    <td><code>POP</code></td>
+                    <td>110</td>
+                    <td>Réception de mails</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- ==================== MODÈLE OSI ==================== -->
+        <section id="osi" class="osi">
+            <h2>📊 2. Modèle OSI & TCP/IP</h2>
+            
+            <div class="definition">
+                <strong>📌 Modèle en couches :</strong> Chaque couche prend en charge des fonctionnalités spécifiques. Une couche reçoit des données de la couche inférieure et en transmet à la supérieure.
+            </div>
+            
+            <h3>Les 7 couches OSI</h3>
+            <table>
+                <tr>
+                    <th>N°</th>
+                    <th>Couche OSI</th>
+                    <th>Rôle</th>
+                    <th>Protocoles</th>
+                    <th>PDU</th>
+                </tr>
+                <tr class="layer-7">
+                    <td><strong>7</strong></td>
+                    <td>Application</td>
+                    <td>Interface utilisateur</td>
+                    <td>HTTP, FTP, SMTP, DNS</td>
+                    <td>Données</td>
+                </tr>
+                <tr class="layer-6">
+                    <td><strong>6</strong></td>
+                    <td>Présentation</td>
+                    <td>Format des données</td>
+                    <td>SSL/TLS, JPEG, ASCII</td>
+                    <td>Données</td>
+                </tr>
+                <tr class="layer-5">
+                    <td><strong>5</strong></td>
+                    <td>Session</td>
+                    <td>Gestion connexions</td>
+                    <td>NetBIOS, RPC</td>
+                    <td>Données</td>
+                </tr>
+                <tr class="layer-4">
+                    <td><strong>4</strong></td>
+                    <td>Transport</td>
+                    <td>Fiabilité, ports</td>
+                    <td>TCP, UDP</td>
+                    <td>Segment</td>
+                </tr>
+                <tr class="layer-3">
+                    <td><strong>3</strong></td>
+                    <td>Réseau</td>
+                    <td>Routage, adressage IP</td>
+                    <td>IP, ICMP, ARP</td>
+                    <td>Paquet/Datagramme</td>
+                </tr>
+                <tr class="layer-2">
+                    <td><strong>2</strong></td>
+                    <td>Liaison</td>
+                    <td>Adressage MAC</td>
+                    <td>Ethernet, WiFi</td>
+                    <td>Trame</td>
+                </tr>
+                <tr class="layer-1">
+                    <td><strong>1</strong></td>
+                    <td>Physique</td>
+                    <td>Transmission bits</td>
+                    <td>Câbles, signaux</td>
+                    <td>Bits</td>
+                </tr>
+            </table>
+            
+            <h3>Correspondance OSI ↔ TCP/IP</h3>
+            <div class="schema">
+    OSI (7 couches)          TCP/IP (4 couches)
+┌─────────────────┐      ┌─────────────────┐
+│   Application   │      │                 │
+├─────────────────┤      │   Application   │
+│   Présentation  │  ──► │   (HTTP, FTP,   │
+├─────────────────┤      │    DNS, SMTP)   │
+│     Session     │      │                 │
+├─────────────────┤      ├─────────────────┤
+│    Transport    │  ──► │    Transport    │
+│   (TCP, UDP)    │      │   (TCP, UDP)    │
+├─────────────────┤      ├─────────────────┤
+│     Réseau      │  ──► │    Internet     │
+│      (IP)       │      │      (IP)       │
+├─────────────────┤      ├─────────────────┤
+│     Liaison     │      │                 │
+├─────────────────┤  ──► │  Accès Réseau   │
+│    Physique     │      │   (Ethernet)    │
+└─────────────────┘      └─────────────────┘</div>
+
+            <h3>TCP vs UDP</h3>
+            <div class="grid-2">
+                <div class="card card-green">
+                    <h4>TCP - Transmission Control Protocol</h4>
+                    <ul>
+                        <li>Mode <strong>connecté</strong> (comme un appel téléphonique)</li>
+                        <li>Remise <strong>acquittée</strong> des messages</li>
+                        <li>Gestion de flux (fenêtre de transmission)</li>
+                        <li>Réexpédition si perte</li>
+                        <li>➤ Fiable mais plus lent</li>
+                    </ul>
+                </div>
+                <div class="card card-blue">
+                    <h4>UDP - User Datagram Protocol</h4>
+                    <ul>
+                        <li>Mode <strong>non connecté</strong> (comme un SMS)</li>
+                        <li>Pas de contrôle de réception</li>
+                        <li>Messages courts/uniques</li>
+                        <li>Pas de réexpédition</li>
+                        <li>➤ Rapide mais non fiable</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ENCAPSULATION ==================== -->
+        <section id="encapsulation" class="osi">
+            <h2>📦 3. Encapsulation</h2>
+            
+            <div class="definition">
+                <strong>📌 Encapsulation :</strong> Technique d'empilage des "cartons" (entêtes). Chaque couche ajoute son entête aux données reçues de la couche supérieure.
+            </div>
+            
+            <div class="schema">
+Encapsulation (émission) - ajout des entêtes de haut en bas :
+
+Application :           [ DATA ]
+                            ↓
+Transport :         [TCP][ DATA ]
+                            ↓
+Réseau :        [IP][TCP][ DATA ]
+                            ↓
+Liaison :   [ETH][IP][TCP][ DATA ][FCS]
+                            ↓
+                        TRAME</div>
+
+            <div class="schema">
+Décapsulation (réception) - retrait des entêtes de bas en haut :
+
+        TRAME
+            ↓
+Liaison :   [ETH][IP][TCP][ DATA ][FCS]  → Analyse @MAC
+                            ↓
+Réseau :        [IP][TCP][ DATA ]         → Analyse @IP
+                            ↓
+Transport :         [TCP][ DATA ]         → Analyse Port
+                            ↓
+Application :           [ DATA ]          → Données utilisateur</div>
+
+            <h3>Structure d'une trame Ethernet</h3>
+            <table>
+                <tr>
+                    <th>Champ</th>
+                    <th>Taille</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>@MAC Destination</td>
+                    <td>6 octets</td>
+                    <td>Adresse physique destinataire</td>
+                </tr>
+                <tr>
+                    <td>@MAC Source</td>
+                    <td>6 octets</td>
+                    <td>Adresse physique émetteur</td>
+                </tr>
+                <tr>
+                    <td>Type</td>
+                    <td>2 octets</td>
+                    <td>Protocole (0x0800=IP, 0x0806=ARP)</td>
+                </tr>
+                <tr>
+                    <td>Données</td>
+                    <td>46-1500 octets</td>
+                    <td>Payload (datagramme IP)</td>
+                </tr>
+                <tr>
+                    <td>FCS</td>
+                    <td>4 octets</td>
+                    <td>Contrôle d'erreur (CRC)</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- ==================== SUPPORTS PHYSIQUES ==================== -->
+        <section id="supports">
+            <h2>🔌 4. Supports Physiques</h2>
+            
+            <h3>Types de médias</h3>
+            <div class="grid-2">
+                <div class="card card-yellow">
+                    <h4>🔶 Paire torsadée (Cuivre)</h4>
+                    <ul>
+                        <li>Câble le plus utilisé</li>
+                        <li>Distance max : <strong>100m</strong></li>
+                        <li>Transmission différentielle</li>
+                        <li>Codage Manchester</li>
+                    </ul>
+                </div>
+                <div class="card card-cyan">
+                    <h4>💠 Fibre optique</h4>
+                    <ul>
+                        <li>Signaux lumineux</li>
+                        <li>Insensible aux perturbations EM</li>
+                        <li>Full duplex (2 fibres)</li>
+                        <li>Très longue distance</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Catégories de câbles cuivre</h3>
+            <table>
+                <tr>
+                    <th>Catégorie</th>
+                    <th>Bande passante</th>
+                    <th>Application</th>
+                </tr>
+                <tr>
+                    <td>Cat 5</td>
+                    <td>100 MHz</td>
+                    <td>Fast Ethernet (100 Mb/s)</td>
+                </tr>
+                <tr>
+                    <td>Cat 5e</td>
+                    <td>100 MHz</td>
+                    <td>Gigabit Ethernet (1 Gb/s)</td>
+                </tr>
+                <tr>
+                    <td>Cat 6</td>
+                    <td>250 MHz</td>
+                    <td>Gigabit / 10 Gigabit (55m)</td>
+                </tr>
+                <tr>
+                    <td>Cat 6a</td>
+                    <td>500 MHz</td>
+                    <td>10 Gigabit (100m)</td>
+                </tr>
+                <tr>
+                    <td>Cat 7</td>
+                    <td>600 MHz</td>
+                    <td>10 Gigabit+</td>
+                </tr>
+            </table>
+            
+            <h3>Blindage des câbles</h3>
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Signification</th>
+                    <th>Protection</th>
+                </tr>
+                <tr>
+                    <td><code>UTP</code></td>
+                    <td>Unshielded Twisted Pair</td>
+                    <td>Non blindé</td>
+                </tr>
+                <tr>
+                    <td><code>FTP</code></td>
+                    <td>Foiled Twisted Pair</td>
+                    <td>Feuillard autour des 4 paires</td>
+                </tr>
+                <tr>
+                    <td><code>STP</code></td>
+                    <td>Shielded Twisted Pair</td>
+                    <td>Blindage par paire</td>
+                </tr>
+            </table>
+            
+            <h3>Fibre optique</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Multimode (MMF)</h4>
+                    <ul>
+                        <li>Plusieurs flux simultanés</li>
+                        <li>Distance : ~1 km max</li>
+                        <li>Débit : jusqu'à 1 Gb/s</li>
+                        <li>Cœur : 50 ou 62.5 µm</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Monomode (SMF)</h4>
+                    <ul>
+                        <li>Un unique flux</li>
+                        <li>Distance : ~40 km</li>
+                        <li>Débit : > 10 Gb/s</li>
+                        <li>Cœur : 9 µm</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Débits Ethernet</h3>
+            <table>
+                <tr>
+                    <th>Nom</th>
+                    <th>Débit</th>
+                    <th>Support</th>
+                    <th>Distance</th>
+                </tr>
+                <tr>
+                    <td>10BaseT</td>
+                    <td>10 Mb/s</td>
+                    <td>UTP Cat 3+</td>
+                    <td>100m</td>
+                </tr>
+                <tr>
+                    <td>100BaseT (Fast)</td>
+                    <td>100 Mb/s</td>
+                    <td>UTP Cat 5+</td>
+                    <td>100m</td>
+                </tr>
+                <tr>
+                    <td>1000BaseT (Giga)</td>
+                    <td>1 Gb/s</td>
+                    <td>UTP Cat 5e+</td>
+                    <td>100m</td>
+                </tr>
+                <tr>
+                    <td>1000BaseLX</td>
+                    <td>1 Gb/s</td>
+                    <td>Fibre monomode</td>
+                    <td>3000m</td>
+                </tr>
+                <tr>
+                    <td>1000BaseSX</td>
+                    <td>1 Gb/s</td>
+                    <td>Fibre multimode</td>
+                    <td>550m</td>
+                </tr>
+            </table>
+            
+            <div class="tip">
+                <strong>💡 Notation :</strong> <code>1000BASE-T</code> = 1000 (débit Mb/s) + BASE (bande de base) + T (Twisted = cuivre)
+            </div>
+        </section>
+
+        <!-- ==================== CONNECTIQUE ==================== -->
+        <section id="connectique">
+            <h2>🔧 5. Connectique</h2>
+            
+            <h3>Connecteurs courants</h3>
+            <div class="grid-3">
+                <div class="card card-yellow">
+                    <h4>RJ45 (8 contacts)</h4>
+                    <p>Standard pour câbles cuivre Ethernet</p>
+                </div>
+                <div class="card card-cyan">
+                    <h4>ST / SC / LC</h4>
+                    <p>Connecteurs fibre optique</p>
+                </div>
+                <div class="card card-blue">
+                    <h4>RJ11 (6 contacts)</h4>
+                    <p>Téléphonie</p>
+                </div>
+            </div>
+            
+            <h3>Câblage RJ45</h3>
+            <table>
+                <tr>
+                    <th>Débit</th>
+                    <th>Paires utilisées</th>
+                    <th>Pins</th>
+                </tr>
+                <tr>
+                    <td>10/100 Mb/s</td>
+                    <td>2 paires</td>
+                    <td>1-2 et 3-6</td>
+                </tr>
+                <tr>
+                    <td>1000 Mb/s</td>
+                    <td>4 paires</td>
+                    <td>1-2, 3-6, 4-5, 7-8</td>
+                </tr>
+            </table>
+            
+            <h3>Câble droit vs croisé</h3>
+            <div class="grid-2">
+                <div class="card card-green">
+                    <h4>Câble droit</h4>
+                    <p>PC ↔ Switch/Hub</p>
+                    <p>Équipements de types différents</p>
+                </div>
+                <div class="card card-red">
+                    <h4>Câble croisé</h4>
+                    <p>PC ↔ PC</p>
+                    <p>Switch ↔ Switch</p>
+                    <p>Équipements de même type</p>
+                </div>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Auto MDI-X :</strong> Les équipements modernes détectent automatiquement le type de câble nécessaire.
+            </div>
+        </section>
+
+        <!-- ==================== TOPOLOGIE ==================== -->
+        <section id="topologie">
+            <h2>🔀 6. Topologies Réseau</h2>
+            
+            <h3>Types de topologies</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>⭐ Étoile</h4>
+                    <p>Tous les postes connectés à un équipement central (hub/switch)</p>
+                    <p>Câbles droits</p>
+                </div>
+                <div class="card">
+                    <h4>⭐⭐ Étoile étendue</h4>
+                    <p>Plusieurs étoiles interconnectées</p>
+                    <p>Câbles croisés entre switches</p>
+                </div>
+            </div>
+            
+            <h3>Câblage d'un bâtiment</h3>
+            <div class="schema">
+Organisation hiérarchique :
+
+┌─────────────────────────────────────┐
+│         SALLE SERVEURS              │
+│    (Répartiteur principal)          │
+└──────────────┬──────────────────────┘
+               │ Câblage vertical
+    ┌──────────┼──────────┐
+    │          │          │
+┌───┴───┐  ┌───┴───┐  ┌───┴───┐
+│Étage 1│  │Étage 2│  │Étage 3│
+│ (SR)  │  │ (SR)  │  │ (SR)  │
+└───┬───┘  └───┬───┘  └───┬───┘
+    │          │          │
+    └──────────┼──────────┘
+         Câblage horizontal
+               │
+    ┌──────────┼──────────┐
+    │          │          │
+   PC1        PC2        PC3
+
+SR = Sous-Répartiteur (local de brassage)</div>
+        </section>
+
+        <!-- ==================== ETHERNET & MAC ==================== -->
+        <section id="ethernet" class="ethernet">
+            <h2>🔗 7. Ethernet & Adresses MAC</h2>
+            
+            <div class="definition">
+                <strong>📌 Adresse MAC (Media Access Control) :</strong> Identifiant unique de 48 bits (6 octets) attribué à chaque carte réseau. Format : <code>XX:XX:XX:XX:XX:XX</code>
+            </div>
+            
+            <h3>Structure de l'adresse MAC</h3>
+            <div class="schema">
+48 bits = 6 octets
+
+┌────────────────────────┬────────────────────────┐
+│   3 octets (24 bits)   │   3 octets (24 bits)   │
+├────────────────────────┼────────────────────────┤
+│   N° Constructeur      │   N° Carte unique      │
+│        (OUI)           │                        │
+└────────────────────────┴────────────────────────┘
+
+Exemple : C8:BC:C8:EB:CA:17
+          └──────┘ └──────┘
+         Constructeur  N° carte
+
+Adresses spéciales :
+• FF:FF:FF:FF:FF:FF = Broadcast (tous les hôtes)</div>
+
+            <h3>Bits spéciaux (2 premiers bits)</h3>
+            <table>
+                <tr>
+                    <th>Bit</th>
+                    <th>Valeur 0</th>
+                    <th>Valeur 1</th>
+                </tr>
+                <tr>
+                    <td>Bit 0</td>
+                    <td>Adresse unique (unicast)</td>
+                    <td>Adresse de groupe (multicast)</td>
+                </tr>
+                <tr>
+                    <td>Bit 1</td>
+                    <td>Adresse universelle (OUI)</td>
+                    <td>Adresse locale (administrée)</td>
+                </tr>
+            </table>
+            
+            <div class="exam-box">
+                <strong>📌 À retenir :</strong>
+                <ul>
+                    <li>Nombre total d'adresses MAC : 2<sup>46</sup> ≈ 70 368 milliards</li>
+                    <li>16 777 216 adresses par constructeur (2<sup>24</sup>)</li>
+                    <li>Adresse <strong>statique</strong> gravée dans la carte</li>
+                    <li>Utilisée uniquement dans le <strong>réseau local</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== CSMA/CD ==================== -->
+        <section id="csma" class="ethernet">
+            <h2>📡 8. CSMA/CD</h2>
+            
+            <div class="definition">
+                <strong>📌 CSMA/CD :</strong> Carrier Sense Multiple Access with Collision Detection - Méthode d'accès au média partagé.
+            </div>
+            
+            <h3>Les 3 composantes</h3>
+            <div class="grid-3">
+                <div class="card card-blue">
+                    <h4>CS - Carrier Sense</h4>
+                    <p>Écouter avant de parler</p>
+                    <p>Attendre que le support soit libre</p>
+                </div>
+                <div class="card card-green">
+                    <h4>MA - Multiple Access</h4>
+                    <p>Plusieurs émetteurs possibles</p>
+                    <p>Utilisation de l'adresse MAC</p>
+                </div>
+                <div class="card card-red">
+                    <h4>CD - Collision Detection</h4>
+                    <p>Détecter les collisions</p>
+                    <p>Comparer signal émis/reçu</p>
+                </div>
+            </div>
+            
+            <h3>Algorithme de Backoff (après collision)</h3>
+            <div class="schema">
+        ┌──────────────────────┐
+        │ Tentative d'émission │
+        └──────────┬───────────┘
+                   │
+           ┌───────▼───────┐
+           │  Collision ?  │
+           └───────┬───────┘
+                   │
+        ┌──────────┴──────────┐
+        │                     │
+       NON                   OUI
+        │                     │
+        ▼                     ▼
+   ┌─────────┐        ┌─────────────────┐
+   │ Succès! │        │ Délai max × 2   │
+   └─────────┘        │ (max 1024 slots)│
+                      └────────┬────────┘
+                               │
+                      ┌────────▼────────┐
+                      │ > 16 tentatives?│
+                      └────────┬────────┘
+                               │
+                    ┌──────────┴──────────┐
+                   OUI                   NON
+                    │                     │
+                    ▼                     ▼
+              ┌──────────┐    ┌────────────────────┐
+              │ ABANDON  │    │ Attente aléatoire  │
+              │ (perdue) │    │ entre 0 & délai max│
+              └──────────┘    └────────────────────┘
+                                       │
+                              Retour à émission</div>
+            
+            <div class="important">
+                <strong>⚠️ Slot-time :</strong> Unité de temps = 51,2 µs pour Ethernet 10 Mb/s
+            </div>
+        </section>
+
+        <!-- ==================== DOMAINES ==================== -->
+        <section id="domaines" class="ethernet">
+            <h2>🔄 9. Domaines de Collision & Broadcast</h2>
+            
+            <h3>Définitions</h3>
+            <div class="grid-2">
+                <div class="card card-red">
+                    <h4>Domaine de collision</h4>
+                    <p>Équipements qui "entendent" un message <strong>unicast</strong></p>
+                    <p>Peuvent entrer en collision</p>
+                </div>
+                <div class="card card-yellow">
+                    <h4>Domaine de broadcast</h4>
+                    <p>Équipements qui "écoutent" un message <strong>broadcast</strong></p>
+                    <p>Reçoivent les trames ff:ff:ff:ff:ff:ff</p>
+                </div>
+            </div>
+            
+            <h3>Comportement par équipement</h3>
+            <table>
+                <tr>
+                    <th>Équipement</th>
+                    <th>Domaine Collision</th>
+                    <th>Domaine Broadcast</th>
+                    <th>Rediffuse unicast</th>
+                </tr>
+                <tr>
+                    <td><strong>Répéteur (Hub)</strong></td>
+                    <td>✅ Partagé</td>
+                    <td>✅ Partagé</td>
+                    <td>Sur tous les ports</td>
+                </tr>
+                <tr>
+                    <td><strong>Commutateur (Switch)</strong></td>
+                    <td>❌ Séparé</td>
+                    <td>✅ Partagé</td>
+                    <td>Uniquement vers destination</td>
+                </tr>
+                <tr>
+                    <td><strong>Routeur</strong></td>
+                    <td>❌ Séparé</td>
+                    <td>❌ Séparé</td>
+                    <td>Avec modification (routage)</td>
+                </tr>
+            </table>
+            
+            <div class="tip">
+                <strong>💡 Micro-segmentation :</strong> Un commutateur crée un domaine de collision par port, limitant ainsi les collisions.
+            </div>
+            
+            <div class="exam-box">
+                <strong>📌 Règle clé :</strong>
+                <ul>
+                    <li>Hub = répète tout → collisions possibles</li>
+                    <li>Switch = apprend les MAC → envoie uniquement au bon port</li>
+                    <li>Routeur = sépare les réseaux → bloque les broadcasts</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== ADRESSES IP ==================== -->
+        <section id="ip" class="ip">
+            <h2>🌍 10. Adresses IP</h2>
+            
+            <div class="definition">
+                <strong>📌 Adresse IP :</strong> Identifiant logique de 32 bits (4 octets) permettant l'identification et la localisation d'un hôte. Format : <code>X.X.X.X</code> (0-255 par octet)
+            </div>
+            
+            <h3>Comparaison MAC vs IP</h3>
+            <table>
+                <tr>
+                    <th>Caractéristique</th>
+                    <th>Adresse MAC</th>
+                    <th>Adresse IP</th>
+                </tr>
+                <tr>
+                    <td>Couche</td>
+                    <td>Liaison (2)</td>
+                    <td>Réseau (3)</td>
+                </tr>
+                <tr>
+                    <td>Taille</td>
+                    <td>48 bits (6 octets)</td>
+                    <td>32 bits (4 octets)</td>
+                </tr>
+                <tr>
+                    <td>Attribution</td>
+                    <td>Statique (gravée)</td>
+                    <td>Dynamique (DHCP) ou statique</td>
+                </tr>
+                <tr>
+                    <td>Portée</td>
+                    <td>Réseau local uniquement</td>
+                    <td>Inter-réseaux (routage)</td>
+                </tr>
+                <tr>
+                    <td>Structure</td>
+                    <td>Linéaire (constructeur)</td>
+                    <td>Hiérarchique (réseau.hôte)</td>
+                </tr>
+            </table>
+            
+            <h3>Structure d'une adresse IP</h3>
+            <div class="schema">
+32 bits = 4 octets
+
+┌─────────────────────────┬─────────────────────────┐
+│     Partie RÉSEAU       │      Partie HÔTE        │
+│   (identifie le réseau) │ (identifie l'hôte dans  │
+│                         │       le réseau)        │
+└─────────────────────────┴─────────────────────────┘
+
+Exemple : 192.168.1.15 / 255.255.255.0
+
+192.168.1   = Partie réseau
+       .15  = Partie hôte</div>
+
+            <h3>Masque de réseau</h3>
+            <div class="definition">
+                <strong>📌 Masque :</strong> Suite de bits à 1 (partie réseau) suivis de bits à 0 (partie hôte). Permet d'extraire l'adresse du réseau par un ET logique (&).
+            </div>
+            
+            <div class="schema">
+Opération de masquage :
+
+  Adresse IP :  192.168.1.15    = 11000000.10101000.00000001.00001111
+              &
+  Masque :      255.255.255.0   = 11111111.11111111.11111111.00000000
+              ─────────────────────────────────────────────────────────
+  Réseau :      192.168.1.0     = 11000000.10101000.00000001.00000000</div>
+
+            <h3>Adresses spéciales</h3>
+            <table>
+                <tr>
+                    <th>Adresse</th>
+                    <th>Signification</th>
+                </tr>
+                <tr>
+                    <td>Partie hôte = tous 0</td>
+                    <td><strong>Adresse du réseau</strong> (ex: 192.168.1.0)</td>
+                </tr>
+                <tr>
+                    <td>Partie hôte = tous 1</td>
+                    <td><strong>Adresse de broadcast</strong> (ex: 192.168.1.255)</td>
+                </tr>
+                <tr>
+                    <td>127.0.0.1</td>
+                    <td><strong>Loopback</strong> (localhost)</td>
+                </tr>
+                <tr>
+                    <td>0.0.0.0</td>
+                    <td>Cet hôte sur ce réseau</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- ==================== CLASSES D'ADRESSES ==================== -->
+        <section id="classes" class="ip">
+            <h2>📊 11. Classes d'Adresses IP</h2>
+            
+            <h3>Les 5 classes (Classfull)</h3>
+            <table>
+                <tr>
+                    <th>Classe</th>
+                    <th>1er octet</th>
+                    <th>Masque défaut</th>
+                    <th>Nb réseaux</th>
+                    <th>Nb hôtes/réseau</th>
+                </tr>
+                <tr class="layer-7">
+                    <td><strong>A</strong></td>
+                    <td>0-127</td>
+                    <td>255.0.0.0 (/8)</td>
+                    <td>126</td>
+                    <td>16 777 214</td>
+                </tr>
+                <tr class="layer-4">
+                    <td><strong>B</strong></td>
+                    <td>128-191</td>
+                    <td>255.255.0.0 (/16)</td>
+                    <td>16 384</td>
+                    <td>65 534</td>
+                </tr>
+                <tr class="layer-3">
+                    <td><strong>C</strong></td>
+                    <td>192-223</td>
+                    <td>255.255.255.0 (/24)</td>
+                    <td>2 097 152</td>
+                    <td>254</td>
+                </tr>
+                <tr class="layer-2">
+                    <td><strong>D</strong></td>
+                    <td>224-239</td>
+                    <td>-</td>
+                    <td colspan="2">Multicast (groupes)</td>
+                </tr>
+                <tr class="layer-1">
+                    <td><strong>E</strong></td>
+                    <td>240-255</td>
+                    <td>-</td>
+                    <td colspan="2">Expérimental</td>
+                </tr>
+            </table>
+            
+            <h3>Identification par les bits de poids fort</h3>
+            <div class="schema">
+Classe A : 0xxxxxxx.________.________.________
+           └─ bit 0 = 0
+           1er octet : 0-127
+
+Classe B : 10xxxxxx.________.________.________
+           └─ bits 0-1 = 10
+           1er octet : 128-191
+
+Classe C : 110xxxxx.________.________.________
+           └─ bits 0-2 = 110
+           1er octet : 192-223
+
+Classe D : 1110xxxx.________.________.________
+           └─ bits 0-3 = 1110
+           1er octet : 224-239</div>
+
+            <h3>Réseaux privés (RFC 1918)</h3>
+            <div class="important">
+                <strong>⚠️ Non routés sur Internet :</strong>
+            </div>
+            <table>
+                <tr>
+                    <th>Classe</th>
+                    <th>Plage</th>
+                    <th>Notation CIDR</th>
+                    <th>Nb de réseaux</th>
+                </tr>
+                <tr>
+                    <td><strong>A</strong></td>
+                    <td>10.0.0.0 - 10.255.255.255</td>
+                    <td>10.0.0.0/8</td>
+                    <td>1 réseau</td>
+                </tr>
+                <tr>
+                    <td><strong>B</strong></td>
+                    <td>172.16.0.0 - 172.31.255.255</td>
+                    <td>172.16.0.0/12</td>
+                    <td>16 réseaux</td>
+                </tr>
+                <tr>
+                    <td><strong>C</strong></td>
+                    <td>192.168.0.0 - 192.168.255.255</td>
+                    <td>192.168.0.0/16</td>
+                    <td>256 réseaux</td>
+                </tr>
+            </table>
+            
+            <div class="exam-box">
+                <strong>📌 Formule nombre d'hôtes :</strong> 2<sup>n</sup> - 2 (où n = bits de la partie hôte)
+                <br>On retire 2 : adresse réseau + adresse broadcast
+            </div>
+        </section>
+
+        <!-- ==================== VLSM ==================== -->
+        <section id="vlsm" class="vlsm">
+            <h2>🔢 12. VLSM & Sous-réseaux</h2>
+            
+            <div class="definition">
+                <strong>📌 VLSM (Variable Length Subnet Mask) :</strong> Technique permettant de créer des sous-réseaux de tailles différentes à partir d'un réseau principal. Notation : <code>IP/masque</code>
+            </div>
+            
+            <h3>Problème du Classfull</h3>
+            <div class="warning">
+                <strong>⚠️ Gâchis d'adresses :</strong>
+                <br>28 postes nécessaires → 1 classe C → 254 adresses disponibles → 226 adresses gâchées !
+            </div>
+            
+            <h3>Solution : Découpage en sous-réseaux</h3>
+            <div class="schema">
+Réseau de classe C : 192.168.10.0/24 = 254 hôtes
+
+On veut des sous-réseaux de 30 hôtes max (2⁵ - 2 = 30)
+→ On garde 5 bits pour les hôtes
+→ On "emprunte" 3 bits pour les sous-réseaux (24 → 27)
+
+/24 : 11111111.11111111.11111111.00000000
+                                 ↓↓↓
+/27 : 11111111.11111111.11111111.111|00000
+                                 └┬┘ └─┬─┘
+                              3 bits  5 bits
+                             sous-rés. hôtes
+
+Résultat : 2³ = 8 sous-réseaux de 30 hôtes chacun</div>
+
+            <h3>Exemple : 192.168.10.0/24 → /27</h3>
+            <table>
+                <tr>
+                    <th>Sous-réseau</th>
+                    <th>Adresse réseau</th>
+                    <th>Plage hôtes</th>
+                    <th>Broadcast</th>
+                </tr>
+                <tr>
+                    <td>0</td>
+                    <td>192.168.10.0/27</td>
+                    <td>.1 à .30</td>
+                    <td>192.168.10.31</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>192.168.10.32/27</td>
+                    <td>.33 à .62</td>
+                    <td>192.168.10.63</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>192.168.10.64/27</td>
+                    <td>.65 à .94</td>
+                    <td>192.168.10.95</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>192.168.10.96/27</td>
+                    <td>.97 à .126</td>
+                    <td>192.168.10.127</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>192.168.10.128/27</td>
+                    <td>.129 à .158</td>
+                    <td>192.168.10.159</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>192.168.10.160/27</td>
+                    <td>.161 à .190</td>
+                    <td>192.168.10.191</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>192.168.10.192/27</td>
+                    <td>.193 à .222</td>
+                    <td>192.168.10.223</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>192.168.10.224/27</td>
+                    <td>.225 à .254</td>
+                    <td>192.168.10.255</td>
+                </tr>
+            </table>
+            
+            <h3>Tableau des masques courants</h3>
+            <table>
+                <tr>
+                    <th>CIDR</th>
+                    <th>Masque</th>
+                    <th>Nb hôtes</th>
+                    <th>Pas</th>
+                </tr>
+                <tr>
+                    <td>/24</td>
+                    <td>255.255.255.0</td>
+                    <td>254</td>
+                    <td>256</td>
+                </tr>
+                <tr>
+                    <td>/25</td>
+                    <td>255.255.255.128</td>
+                    <td>126</td>
+                    <td>128</td>
+                </tr>
+                <tr>
+                    <td>/26</td>
+                    <td>255.255.255.192</td>
+                    <td>62</td>
+                    <td>64</td>
+                </tr>
+                <tr>
+                    <td>/27</td>
+                    <td>255.255.255.224</td>
+                    <td>30</td>
+                    <td>32</td>
+                </tr>
+                <tr>
+                    <td>/28</td>
+                    <td>255.255.255.240</td>
+                    <td>14</td>
+                    <td>16</td>
+                </tr>
+                <tr>
+                    <td>/29</td>
+                    <td>255.255.255.248</td>
+                    <td>6</td>
+                    <td>8</td>
+                </tr>
+                <tr>
+                    <td>/30</td>
+                    <td>255.255.255.252</td>
+                    <td>2</td>
+                    <td>4</td>
+                </tr>
+            </table>
+            
+            <div class="exam-box">
+                <strong>📌 Formules à retenir :</strong>
+                <ul>
+                    <li>Nb sous-réseaux = 2<sup>bits empruntés</sup></li>
+                    <li>Nb hôtes/sous-réseau = 2<sup>bits hôte restants</sup> - 2</li>
+                    <li>Pas = 256 - valeur du dernier octet du masque</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== ARP ==================== -->
+        <section id="arp" class="arp">
+            <h2>🔍 13. Protocole ARP</h2>
+            
+            <div class="definition">
+                <strong>📌 ARP (Address Resolution Protocol) :</strong> Permet de trouver l'adresse MAC correspondant à une adresse IP dans un réseau local.
+            </div>
+            
+            <h3>Le problème</h3>
+            <div class="schema">
+Pour envoyer une trame, il faut 4 adresses :
+
+┌────────────────────────────────────────┐
+│  @MAC destination :  ???               │  ← INCONNUE !
+│  @MAC source :       connue            │
+│  @IP source :        connue            │
+│  @IP destination :   connue (DNS)      │
+└────────────────────────────────────────┘
+
+Solution : demander à tout le réseau !</div>
+
+            <h3>Fonctionnement ARP</h3>
+            <div class="schema">
+        Source (S)                              Destination (D)
+            │                                        │
+            │  ARP Request (Broadcast)               │
+            │  "Qui a l'IP 192.168.1.12 ?"           │
+            │───────────────────────────────────────►│
+            │  Dest MAC : FF:FF:FF:FF:FF:FF          │
+            │  @IP cible : 192.168.1.12              │
+            │  @MAC cible : 00:00:00:00:00:00        │
+            │                                        │
+            │                                        │
+            │  ARP Reply (Unicast)                   │
+            │  "192.168.1.12 c'est moi !"            │
+            │◄───────────────────────────────────────│
+            │  Dest MAC : @MAC de S                  │
+            │  @MAC de D                             │
+            │                                        │
+            │                                        │
+        ┌───┴───┐                                    │
+        │ Cache │                                    │
+        │  ARP  │ 192.168.1.12 → @MAC de D          │
+        └───────┘                                    │</div>
+
+            <h3>Format du message ARP</h3>
+            <table>
+                <tr>
+                    <th>Champ</th>
+                    <th>Request</th>
+                    <th>Reply</th>
+                </tr>
+                <tr>
+                    <td>Opcode</td>
+                    <td>1 (request)</td>
+                    <td>2 (reply)</td>
+                </tr>
+                <tr>
+                    <td>Sender MAC</td>
+                    <td>@MAC source</td>
+                    <td>@MAC cible</td>
+                </tr>
+                <tr>
+                    <td>Sender IP</td>
+                    <td>@IP source</td>
+                    <td>@IP cible</td>
+                </tr>
+                <tr>
+                    <td>Target MAC</td>
+                    <td>00:00:00:00:00:00</td>
+                    <td>@MAC source</td>
+                </tr>
+                <tr>
+                    <td>Target IP</td>
+                    <td>@IP recherchée</td>
+                    <td>@IP source</td>
+                </tr>
+            </table>
+            
+            <div class="tip">
+                <strong>💡 Cache ARP :</strong> Les correspondances IP↔MAC sont stockées temporairement. Commande : <code>arp -an</code>
+            </div>
+            
+            <div class="exam-box">
+                <strong>📌 Type Ethernet pour ARP :</strong> <code>0x0806</code>
+            </div>
+        </section>
+
+        <!-- ==================== DHCP ==================== -->
+        <section id="dhcp" class="dhcp">
+            <h2>📋 14. Protocole DHCP</h2>
+            
+            <div class="definition">
+                <strong>📌 DHCP (Dynamic Host Configuration Protocol) :</strong> Attribue automatiquement une configuration IP à un hôte qui se connecte au réseau.
+            </div>
+            
+            <h3>Informations distribuées</h3>
+            <ul>
+                <li>Adresse IP de l'hôte</li>
+                <li>Masque de réseau</li>
+                <li>Passerelle par défaut (gateway)</li>
+                <li>Adresse(s) du serveur DNS</li>
+                <li>Nom de domaine</li>
+                <li>Durée du bail (lease-time)</li>
+            </ul>
+            
+            <h3>Les 4 étapes DORA</h3>
+            <div class="schema">
+    Client                                      Serveur DHCP
+       │                                              │
+       │  1. DHCP DISCOVER (Broadcast)                │
+       │  "Y a-t-il un serveur DHCP ?"                │
+       │  Src: 0.0.0.0 → Dst: 255.255.255.255         │
+       │─────────────────────────────────────────────►│
+       │                                              │
+       │  2. DHCP OFFER (Unicast)                     │
+       │  "Voici une IP disponible"                   │
+       │  IP proposée + durée bail                    │
+       │◄─────────────────────────────────────────────│
+       │                                              │
+       │  3. DHCP REQUEST (Broadcast)                 │
+       │  "J'accepte cette offre"                     │
+       │  (informe les autres serveurs)               │
+       │─────────────────────────────────────────────►│
+       │                                              │
+       │  4. DHCP ACK (Unicast)                       │
+       │  "Configuration confirmée"                   │
+       │  IP + Masque + Gateway + DNS + Bail          │
+       │◄─────────────────────────────────────────────│
+       │                                              │
+   Configuration                                      │
+    terminée !                                        │</div>
+
+            <h3>Options DHCP importantes</h3>
+            <table>
+                <tr>
+                    <th>Option</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>53</td>
+                    <td>Type de message DHCP (Discover=1, Offer=2, Request=3, ACK=5)</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Masque de sous-réseau</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Routeur (passerelle)</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Serveur DNS</td>
+                </tr>
+                <tr>
+                    <td>51</td>
+                    <td>Durée du bail (lease time)</td>
+                </tr>
+                <tr>
+                    <td>54</td>
+                    <td>Identifiant du serveur DHCP</td>
+                </tr>
+                <tr>
+                    <td>58</td>
+                    <td>Temps de renouvellement (T1)</td>
+                </tr>
+                <tr>
+                    <td>59</td>
+                    <td>Temps de rebinding (T2)</td>
+                </tr>
+            </table>
+            
+            <div class="tip">
+                <strong>💡 Ports DHCP :</strong>
+                <ul>
+                    <li>Client → Serveur : port <strong>67</strong> (bootps)</li>
+                    <li>Serveur → Client : port <strong>68</strong> (bootpc)</li>
+                </ul>
+            </div>
+            
+            <div class="exam-box">
+                <strong>📌 Quand envoyer DHCP Discover ?</strong>
+                <ul>
+                    <li>Mise en route sans @IP configurée</li>
+                    <li>Expiration du bail</li>
+                    <li>Changement de réseau</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== RÉSUMÉ FINAL ==================== -->
+        <section style="border-left: 4px solid #ffd700;">
+            <h2>📝 Résumé Express - Checklist Examen</h2>
+            
+            <h3>🔴 Modèle OSI</h3>
+            <table>
+                <tr>
+                    <th>Concept</th>
+                    <th>À retenir</th>
+                </tr>
+                <tr>
+                    <td>7 couches OSI</td>
+                    <td>Application, Présentation, Session, Transport, Réseau, Liaison, Physique</td>
+                </tr>
+                <tr>
+                    <td>TCP/IP</td>
+                    <td>4 couches : Application, Transport, Internet, Accès réseau</td>
+                </tr>
+                <tr>
+                    <td>Encapsulation</td>
+                    <td>Ajout d'entêtes de haut en bas (émission)</td>
+                </tr>
+                <tr>
+                    <td>PDU</td>
+                    <td>Données → Segment → Paquet → Trame → Bits</td>
+                </tr>
+            </table>
+            
+            <h3>🟢 Couche Physique & Liaison</h3>
+            <table>
+                <tr>
+                    <th>Concept</th>
+                    <th>À retenir</th>
+                </tr>
+                <tr>
+                    <td>Adresse MAC</td>
+                    <td>48 bits, 6 octets, XX:XX:XX:XX:XX:XX</td>
+                </tr>
+                <tr>
+                    <td>Broadcast MAC</td>
+                    <td>FF:FF:FF:FF:FF:FF</td>
+                </tr>
+                <tr>
+                    <td>CSMA/CD</td>
+                    <td>Écoute avant émission, détection collision, backoff</td>
+                </tr>
+                <tr>
+                    <td>Hub vs Switch</td>
+                    <td>Hub = répète tout / Switch = apprend les MAC</td>
+                </tr>
+                <tr>
+                    <td>Cat 5e/6</td>
+                    <td>Gigabit Ethernet, 100m max</td>
+                </tr>
+            </table>
+            
+            <h3>🟡 Couche Réseau</h3>
+            <table>
+                <tr>
+                    <th>Concept</th>
+                    <th>À retenir</th>
+                </tr>
+                <tr>
+                    <td>Adresse IP</td>
+                    <td>32 bits, 4 octets, partie réseau + partie hôte</td>
+                </tr>
+                <tr>
+                    <td>Classes</td>
+                    <td>A (0-127), B (128-191), C (192-223)</td>
+                </tr>
+                <tr>
+                    <td>Masque</td>
+                    <td>Bits à 1 = réseau, bits à 0 = hôte</td>
+                </tr>
+                <tr>
+                    <td>Réseaux privés</td>
+                    <td>10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</td>
+                </tr>
+                <tr>
+                    <td>Nb hôtes</td>
+                    <td>2<sup>n</sup> - 2 (n = bits hôte)</td>
+                </tr>
+                <tr>
+                    <td>ARP</td>
+                    <td>IP → MAC (broadcast request, unicast reply)</td>
+                </tr>
+                <tr>
+                    <td>DHCP</td>
+                    <td>DORA : Discover → Offer → Request → Ack</td>
+                </tr>
+            </table>
+            
+            <h3>🔢 Conversion rapide masques</h3>
+            <table>
+                <tr>
+                    <th>/24</th>
+                    <th>/25</th>
+                    <th>/26</th>
+                    <th>/27</th>
+                    <th>/28</th>
+                    <th>/29</th>
+                    <th>/30</th>
+                </tr>
+                <tr>
+                    <td>.0</td>
+                    <td>.128</td>
+                    <td>.192</td>
+                    <td>.224</td>
+                    <td>.240</td>
+                    <td>.248</td>
+                    <td>.252</td>
+                </tr>
+                <tr>
+                    <td>254</td>
+                    <td>126</td>
+                    <td>62</td>
+                    <td>30</td>
+                    <td>14</td>
+                    <td>6</td>
+                    <td>2</td>
+                </tr>
+            </table>
+        </section>
+
+        <footer>
+            <p>📚 Fiche de révision - Découverte des Réseaux Informatiques</p>
+            <p>ENSISA - Semestre 5 | B. HILT</p>
+        </footer>
+    </div>
+</body>
+</html>
